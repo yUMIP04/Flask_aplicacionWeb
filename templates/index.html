@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta charset="utf-8">
+    <title>Inventario Web</title>
+</head>
+<body>
+    <h1>Sistema de Inventario Web</h1>
+    <p>Bienvenido a tu sistema de inventario.</p>
+
+    {% if productos%}
+    <ul>
+        {% for p in productos%}
+        <li>
+            <strong>{{ p.nombre }}</strong> — $ {{ p.precio }}
+            (Stock: {{p.stock }})
+            <br>
+
+            {{p.descripcion}}
+            <br>
+             <br>
+              <br>
+               <br>
+            <a href="{{ url_for('eliminar', id=loop.index0) }}" style="color:red;">Eliminar</a>
+ <br>
+        </li>
+        {% endfor %}
+    </ul>
+    {%else%}
+    <p>No hay productos en el inventario.</p>
+    {%endif%}
+     <br>
+      <br>
+       <br>
+    <a href="{{ url_for('agregar') }}">Agregar nuevo producto</a>
+
+</body>
+</html>

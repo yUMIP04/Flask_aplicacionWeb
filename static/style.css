@@ -1,0 +1,14 @@
+body{
+    background-color: rgb(249, 249, 249);
+       font-family: Arial, sans-serif;
+}
+
+a{
+    border-style: inset;
+    border-color: black;
+    border-radius: 12px;
+    background-color: cornflowerblue;
+    text-decoration: none;
+    padding: 10px;
+    color: black;
+}
